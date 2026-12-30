@@ -32,7 +32,8 @@
     "prepublishOnly": "bun run build",
     "release": "changesets-release",
     "test": "bun test",
-    "types": "bun check"
+    "test:package": "bun run build && bun test ./tests/package/consumer.package-test.ts",
+    "types": "bun check && bun check -p tests"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
@@ -41,11 +42,17 @@
     "@tsconfig/bun": "^1.0.12",
     "@types/bun": "^1.5.0",
     "changesets-release": "^2.4.2",
+    "npm-consumer": "^1.2.0",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "publint": "^0.3.25",
     "tsdown": "^0.23.13",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "typescript-6": "npm:typescript@6.0.3"
+  },
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=24"
   },
   "packageManager": "bun@1.5.0"
 }

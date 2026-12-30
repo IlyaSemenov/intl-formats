@@ -37,8 +37,11 @@ jobs:
       - name: Lint package
         run: bun run lint:check
 
-      - name: Build package
-        run: bun run build
+      - name: Build and test packed package
+        run: bun run test:package
+
+      - name: Test packed package on the minimum runtimes
+        run: mise exec node@24.0.0 bun@1.4.0 -- bun test ./tests/package/consumer.package-test.ts
 
       - name: Typecheck package
         run: bun run types

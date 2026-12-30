@@ -8,7 +8,10 @@ High-order functional wrappers around `Intl.DateTimeFormat` and `Intl.NumberForm
 npm install intl-formats
 ```
 
+intl-formats runs on Node.js 24 or newer, Bun 1.4 or newer, and in modern browsers.
 The package is published as ESM only.
+
+The type definitions require TypeScript 6.0 or newer.
 
 ## Format values
 
