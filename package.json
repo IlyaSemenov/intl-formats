@@ -1,7 +1,18 @@
 {
   "name": "intl-formats",
   "version": "2.3.0",
-  "description": "Functional wrappers around Intl.DateTimeFormat, Intl.NumberFormat, and Intl.DurationFormat.",
+  "description": "Functional wrappers around Intl.DateTimeFormat, Intl.NumberFormat, and Intl.DurationFormat for formatting dates, numbers, and durations.",
+  "keywords": [
+    "currency",
+    "date-format",
+    "datetimeformat",
+    "durationformat",
+    "i18n",
+    "intl",
+    "number-format",
+    "numberformat",
+    "wrapper"
+  ],
   "homepage": "https://github.com/IlyaSemenov/intl-formats#readme",
   "bugs": "https://github.com/IlyaSemenov/intl-formats/issues",
   "license": "MIT",

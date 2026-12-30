@@ -1,6 +1,6 @@
 # intl-formats
 
-Format dates, numbers, and durations with plain functions, built on the standard `Intl` API.
+Functional wrappers around `Intl.DateTimeFormat`, `Intl.NumberFormat`, and `Intl.DurationFormat` for formatting dates, numbers, and durations.
 
 Choose a locale and a format once, and call the resulting function wherever you need it:
 
