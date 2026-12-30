@@ -1,6 +1,28 @@
 # intl-formats
 
-Functional wrappers around `Intl.DateTimeFormat`, `Intl.NumberFormat`, and `Intl.DurationFormat`.
+Format dates, numbers, and durations with plain functions, built on the standard `Intl` API.
+
+Choose a locale and a format once, and call the resulting function wherever you need it:
+
+```ts
+import { createDateFormat, createDurationFormat, createNumberFormat } from "intl-formats"
+
+const formatDate = createDateFormat("en", { dateStyle: "medium" })
+const formatPrice = createNumberFormat("en", { style: "currency", currency: "USD" })
+const formatDuration = createDurationFormat("en", { style: "short" })
+
+formatDate("2026-02-01T12:00:00") // Feb 1, 2026
+formatPrice(1234.5) // $1,234.50
+formatDuration({ hours: 1, minutes: 30 }) // 1 hr, 30 min
+```
+
+Why use it instead of calling `Intl` directly:
+
+- **Shared settings.** [Create multiple formatters with the same locale and default options](#share-settings-between-formatters), such as the time zone.
+- **More input types.** Pass ISO date strings without parsing them, and objects from libraries such as Day.js or `decimal.js` without TypeScript errors.
+
+The formatting options are the same as in `Intl`.
+The package is less than 1 kB of gzipped JavaScript, with no dependencies.
 
 ## Install
 
@@ -9,122 +31,129 @@ npm install intl-formats
 ```
 
 intl-formats runs on Node.js 24 or newer, Bun 1.4 or newer, and in modern browsers.
-The package is published as ESM only.
+The package is published as ESM only, and its type definitions require TypeScript 6.0 or newer.
 
-The type definitions require TypeScript 6.0 or newer.
+## Choose a locale
 
-## Format values
+Pass a locale as the first argument, or omit it to use the default locale of the browser or the server:
 
 ```ts
-import { createDateFormat, createNumberFormat } from "intl-formats"
-
-// Create formatters using system default locale.
-const formatLocalDate = createDateFormat({ dateStyle: "medium", timeStyle: "medium" })
-const formatLocalNumber = createNumberFormat({ minimumFractionDigits: 2 })
-
-// ...or with specific locale.
-const formatDate = createDateFormat("en", { dateStyle: "medium", timeStyle: "medium" })
-const formatNumber = createNumberFormat("en", { minimumFractionDigits: 2 })
-
-// Format Date object, timestamp, or ISO string.
-const strDate = formatDate(new Date()) // Apr 19, 2024, 3:50:42 PM
-
-// Format number or bigint.
-const strNumber = formatNumber(12345) // 12,345.00
+const formatGermanDate = createDateFormat("de", { dateStyle: "medium" })
+const formatLocalDate = createDateFormat({ dateStyle: "medium" })
 ```
 
-You can also pass an `Intl.Locale` object or an array of locales.
-For an array, `Intl` uses the first supported locale.
+If your application has a language setting, pass the selected language.
+To follow the language preferences of the browser instead, pass `navigator.languages`: the default locale can differ from them.
 
-> 💡 **PRO TIP:** In browsers, you will usually want to use `navigator.languages` for the locale!
+From an array of locales, `Intl` uses the first supported one.
+You can also pass an `Intl.Locale` object.
 
-## Create formatter factory
+## Share settings between formatters
+
+To keep the formats of an application consistent, create them in one module with factories that hold the locale and the default options:
 
 ```ts
+// formats.ts
 import { createDateFormatFactory, createNumberFormatFactory } from "intl-formats"
 
-// Format dates and numbers in German.
-const createDateFormat = createDateFormatFactory("de")
+const createDateFormat = createDateFormatFactory("de", { timeZone: "Europe/Berlin" })
 const createNumberFormat = createNumberFormatFactory("de")
 
-// Create formatters.
-const formatDate = createDateFormat({ dateStyle: "medium" })
-const formatNumber = createNumberFormat({ minimumFractionDigits: 2 })
-
-// Format values.
-const strDate = formatDate(new Date()) // 19.04.2024
-const strNumber = formatNumber(12345) // 12.345,00
+export const formatDate = createDateFormat({ dateStyle: "medium" })
+export const formatTime = createDateFormat({ timeStyle: "short" })
+export const formatPrice = createNumberFormat({ style: "currency", currency: "EUR" })
 ```
 
-Pass default options to share them between the formatters:
+Then import the formatters where you need them:
 
 ```ts
-// Format dates in UTC using system default locale.
-const createUTCDateFormat = createDateFormatFactory({ timeZone: "UTC" })
+import { formatPrice, formatTime } from "./formats"
 
-// ...or with specific locale.
-const createGermanUTCDateFormat = createDateFormatFactory("de", { timeZone: "UTC" })
-
-// Create formatters.
-const formatUTCDate = createUTCDateFormat({ dateStyle: "medium" })
-const formatUTCTime = createUTCDateFormat({ timeStyle: "short" })
+formatTime("2026-02-01T12:00:00Z") // 13:00
+formatPrice(1234.5) // 1.234,50 €
 ```
 
 The options of a formatter override the default options.
 
-## Format calendar dates
+Both arguments of a factory are optional, so you can also share only the options, such as `createDateFormatFactory({ timeZone: "UTC" })`.
+For durations, use `createDurationFormatFactory`.
 
-A date string in the form `YYYY-MM-DD` means midnight in UTC, so in time zones behind UTC, such as in New York, it is formatted as the previous day.
-To keep the day, format it in UTC:
+## Format dates
+
+Pass a `Date`, a timestamp in milliseconds, or an ISO string:
 
 ```ts
-import { createDateFormat } from "intl-formats"
+const formatDate = createDateFormat("en", { dateStyle: "long", timeZone: "UTC" })
 
-const formatCalendarDate = createDateFormat("en", { dateStyle: "medium", timeZone: "UTC" })
-
-formatCalendarDate("2022-02-01") // Feb 1, 2022
+formatDate(new Date(0)) // January 1, 1970
+formatDate(0) // January 1, 1970
+formatDate("2026-02-01T12:00:00Z") // February 1, 2026
 ```
 
-## Format `Temporal` and other date objects
+Without the `timeZone` option, dates are formatted in the time zone of the browser or the server.
+See the [`Intl.DateTimeFormat` options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options) for all available formats.
 
-Pass a `Temporal.Instant` or a `Temporal.Plain*` object directly to a date formatter:
+### Calendar dates
+
+To format a date stored as a `YYYY-MM-DD` string, such as a birthday, set the time zone to UTC:
 
 ```ts
-import { createDateFormat } from "intl-formats"
+const formatBirthday = createDateFormat("en", { dateStyle: "medium", timeZone: "UTC" })
 
+formatBirthday("2026-02-01") // Feb 1, 2026
+```
+
+Such a string means midnight in UTC, so in time zones behind UTC, such as in New York, it would be formatted as the previous day.
+
+### `Temporal` and date libraries
+
+Pass a `Temporal.Instant` or a `Temporal.Plain*` object directly:
+
+```ts
 const formatDate = createDateFormat("en", { dateStyle: "medium" })
 
-formatDate(Temporal.PlainDate.from("2022-02-01")) // Feb 1, 2022
+formatDate(Temporal.PlainDate.from("2026-02-01")) // Feb 1, 2026
 ```
 
 `Temporal.ZonedDateTime` cannot be formatted.
 Convert it with `toPlainDateTime()` to show its own date and time, or with `toInstant()` to show them in the time zone of the formatter.
-For `Temporal.Duration`, use [`createDurationFormat`](#format-durations).
 
-Objects from date libraries also work if their `valueOf()` returns a timestamp in milliseconds.
+Objects from Day.js, Luxon, Moment.js, and other libraries work if their `valueOf()` returns a timestamp in milliseconds.
+They are formatted in the time zone of the formatter, not in their own.
 
-## Format `Decimal` and other number objects
+## Format numbers
 
-Pass a number object, such as `Decimal` from `decimal.js`, directly to a number formatter:
+Pass a number, a bigint, or a number string:
+
+```ts
+const formatNumber = createNumberFormat("en", { minimumFractionDigits: 2 })
+const formatCompact = createNumberFormat("en", { notation: "compact" })
+const formatPercent = createNumberFormat("en", { style: "percent" })
+
+formatNumber(12345) // 12,345.00
+formatCompact(1234567) // 1.2M
+formatPercent(0.25) // 25%
+```
+
+See the [`Intl.NumberFormat` options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options) for currencies, units, rounding, and other formats.
+
+### `Decimal` and other number objects
+
+Pass a `Decimal` directly to avoid losing digits by converting it to a JavaScript number first:
 
 ```ts
 import { Decimal } from "decimal.js"
-import { createNumberFormat } from "intl-formats"
-
-const formatNumber = createNumberFormat("en", { minimumFractionDigits: 2 })
 
 formatNumber(new Decimal("12345678901234567890.12")) // 12,345,678,901,234,567,890.12
 ```
 
-Objects from other libraries also work if their `valueOf()` returns a number, a bigint, or a number string.
+Objects from `big.js`, `bignumber.js`, and other libraries work if their `valueOf()` returns a number, a bigint, or a number string.
 
 ## Format durations
 
 To format a duration, such as the length of a video, pass an object with a count for each unit:
 
 ```ts
-import { createDurationFormat } from "intl-formats"
-
 const formatDuration = createDurationFormat("en", { style: "short" })
 const formatPlaybackTime = createDurationFormat("en", { style: "digital" })
 
@@ -137,8 +166,11 @@ formatDuration({ minutes: 0 }) // Empty string.
 
 Pass whole numbers: for a fraction of a second, add `milliseconds`.
 To show zero minutes as `0 min`, pass the option `minutesDisplay: "always"`.
+See the [`Intl.DurationFormat` options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/DurationFormat#options) for all available formats.
 
-To share a locale and options between duration formatters, use `createDurationFormatFactory`.
+You can also pass a `Temporal.Duration`.
+
+### Older browsers
 
 `Intl.DurationFormat` is available in Chrome 129, Firefox 136, Safari 16.4, and later versions.
 For older browsers, load a polyfill, such as [`@formatjs/intl-durationformat`](https://formatjs.github.io/docs/polyfills/intl-durationformat/), before creating a formatter.
