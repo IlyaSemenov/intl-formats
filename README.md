@@ -19,8 +19,8 @@ The type definitions require TypeScript 6.0 or newer.
 import { createDateFormat, createNumberFormat } from "intl-formats"
 
 // Create formatters using system default locale.
-const formatDate = createDateFormat({ dateStyle: "medium", timeStyle: "medium" })
-const formatNumber = createNumberFormat({ minimumFractionDigits: 2 })
+const formatLocalDate = createDateFormat({ dateStyle: "medium", timeStyle: "medium" })
+const formatLocalNumber = createNumberFormat({ minimumFractionDigits: 2 })
 
 // ...or with specific locale.
 const formatDate = createDateFormat("en", { dateStyle: "medium", timeStyle: "medium" })
@@ -49,7 +49,7 @@ const formatDate = createDateFormat({ dateStyle: "medium" })
 const formatNumber = createNumberFormat({ minimumFractionDigits: 2 })
 
 // Format values.
-const strDate = formatDate(new Date()) // 19.04.2024, 15:50:42
+const strDate = formatDate(new Date()) // 19.04.2024
 const strNumber = formatNumber(12345) // 12.345,00
 ```
 
@@ -58,7 +58,7 @@ const strNumber = formatNumber(12345) // 12.345,00
 To support formatting custom number types, such as `Decimal` coming from `decimal.js`, pass a generic type to either `createNumberFormat` or `createNumberFormatFactory`:
 
 ```ts
-import type { Decimal } from "decimal.js"
+import { Decimal } from "decimal.js"
 import { createNumberFormatFactory } from "intl-formats"
 import type { Numberish } from "intl-formats"
 
