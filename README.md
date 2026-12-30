@@ -8,6 +8,8 @@ High-order functional wrappers around `Intl.DateTimeFormat` and `Intl.NumberForm
 npm install intl-formats
 ```
 
+The package is published as ESM only.
+
 ## Format values
 
 ```ts
