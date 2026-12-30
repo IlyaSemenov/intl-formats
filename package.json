@@ -2,7 +2,7 @@
   "name": "intl-formats",
   "type": "module",
   "version": "2.3.0",
-  "packageManager": "pnpm@9.8.0",
+  "packageManager": "bun@1.5.0",
   "description": "Functional wrappers around Intl.DateTimeFormat and Intl.NumberFormat.",
   "author": "Ilya Semenov",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "build": "tsup",
     "lint": "eslint --fix .",
     "prepare": "husky",
-    "prepublishOnly": "pnpm build",
+    "prepublishOnly": "bun run build",
     "test": "vitest run --typecheck"
   },
   "devDependencies": {
