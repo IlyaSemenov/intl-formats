@@ -1,10 +1,16 @@
+// Loads the `Intl` types of the exported signatures for consumers whose `lib` lacks them; TypeScript emits the directive only with `preserve`.
+/// <reference lib="es2020.intl" preserve="true" />
+
+import type { FormatArgs } from "./format-args"
+import { resolveFormatArgs } from "./format-args"
+
 export type Numberish = number | bigint | string
 
 /**
  * Create `format` function for the given locale and format options.
  */
 export function createNumberFormat<T = Numberish>(
-  locales?: string | string[],
+  locales?: Intl.LocalesArgument,
   options?: Intl.NumberFormatOptions,
 ): (value: T) => string
 /**
@@ -15,16 +21,9 @@ export function createNumberFormat<T = Numberish>(
 ): (value: T) => string
 
 export function createNumberFormat<T = Numberish>(
-  ...args:
-    | [locales?: string | string[], options?: Intl.NumberFormatOptions]
-    | [options?: Intl.NumberFormatOptions]
+  ...args: FormatArgs<Intl.NumberFormatOptions>
 ): (value: T) => string {
-  const [arg1, arg2] = args
-  const [locales, options] =
-    typeof arg1 === "string" || Array.isArray(arg1) || arg1 === undefined
-      ? [arg1, arg2]
-      : [undefined, arg1]
-
+  const [locales, options] = resolveFormatArgs(args)
   const intlFormat = new Intl.NumberFormat(locales, options)
 
   /**
@@ -40,7 +39,7 @@ export function createNumberFormat<T = Numberish>(
  * Create `createNumberFormat` factory function with provided locale and possibly some format options.
  */
 export function createNumberFormatFactory<T = Numberish>(
-  locales?: string | string[],
+  locales?: Intl.LocalesArgument,
   factoryOptions?: Partial<Intl.NumberFormatOptions>,
 ) {
   /**

@@ -24,6 +24,12 @@ test.each(["typescript", "typescript-6"])(
   60_000,
 )
 
+test.each(["typescript", "typescript-6"])(
+  "type-checks a consumer whose `lib` lacks the `Intl` types of the package with %s",
+  compiler => consumer.checkTypes({ compiler, compilerOptions: { lib: ["ES2019", "DOM"] } }),
+  60_000,
+)
+
 test.each(["node", "bun"])(
   "runs the consumer on %s",
   async runtime => {

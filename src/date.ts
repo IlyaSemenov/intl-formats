@@ -1,10 +1,16 @@
+// Loads the `Intl` types of the exported signatures for consumers whose `lib` lacks them; TypeScript emits the directive only with `preserve`.
+/// <reference lib="es2020.intl" preserve="true" />
+
+import type { FormatArgs } from "./format-args"
+import { resolveFormatArgs } from "./format-args"
+
 export type DateFormatFn = (date: Date | number | string) => string
 
 /**
  * Create `formatDate` function for the given locale and format options.
  */
 export function createDateFormat(
-  locales?: string | string[],
+  locales?: Intl.LocalesArgument,
   options?: Intl.DateTimeFormatOptions,
 ): DateFormatFn
 /**
@@ -12,17 +18,8 @@ export function createDateFormat(
  */
 export function createDateFormat(options?: Intl.DateTimeFormatOptions): DateFormatFn
 
-export function createDateFormat(
-  ...args:
-    | [locales?: string | string[], options?: Intl.DateTimeFormatOptions]
-    | [options?: Intl.DateTimeFormatOptions]
-): DateFormatFn {
-  const [arg1, arg2] = args
-  const [locales, options] =
-    typeof arg1 === "string" || Array.isArray(arg1) || arg1 === undefined
-      ? [arg1, arg2]
-      : [undefined, arg1]
-
+export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>): DateFormatFn {
+  const [locales, options] = resolveFormatArgs(args)
   const intlFormat = new Intl.DateTimeFormat(locales, options)
 
   /**
@@ -39,7 +36,7 @@ export function createDateFormat(
  * Create `createDateFormat` factory function with provided locale and possibly some format options.
  */
 export function createDateFormatFactory(
-  locales?: string | string[],
+  locales?: Intl.LocalesArgument,
   factoryOptions?: Partial<Intl.DateTimeFormatOptions>,
 ) {
   /**

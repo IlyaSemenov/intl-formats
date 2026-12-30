@@ -27,6 +27,17 @@ describe("createNumberFormat", () => {
     expect(formatDe(12345)).toBe("12.345,00")
   })
 
+  test("locale object", () => {
+    const format = createNumberFormat(new Intl.Locale("de"), { minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12.345,00")
+  })
+
+  test("locale list", () => {
+    const locales: readonly string[] = ["xx", "de"]
+    const format = createNumberFormat(locales, { minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12.345,00")
+  })
+
   test("default locale", () => {
     const format = createNumberFormat()
     expect(format(12345)).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
@@ -45,6 +56,19 @@ describe("createNumberFormatFactory", () => {
     const format2 = createNumberFormat({ minimumFractionDigits: 4 })
     expect(format1(12345)).toBe("12.345,00")
     expect(format2(12345)).toBe("12.345,0000")
+  })
+
+  test("locale object", () => {
+    const createNumberFormat = createNumberFormatFactory(new Intl.Locale("de"))
+    const format = createNumberFormat({ minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12.345,00")
+  })
+
+  test("locale list", () => {
+    const locales: readonly string[] = ["xx", "de"]
+    const createNumberFormat = createNumberFormatFactory(locales)
+    const format = createNumberFormat({ minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12.345,00")
   })
 
   test("default options", () => {

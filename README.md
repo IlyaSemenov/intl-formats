@@ -33,7 +33,10 @@ const strDate = formatDate(new Date()) // Apr 19, 2024, 3:50:42 PM
 const strNumber = formatNumber(12345) // 12,345.00
 ```
 
-> 💡 **PRO TIP:** In browsers, you will usually want to use `navigator.languages[0]` for the locale!
+You can also pass an `Intl.Locale` object or an array of locales.
+For an array, `Intl` uses the first supported locale.
+
+> 💡 **PRO TIP:** In browsers, you will usually want to use `navigator.languages` for the locale!
 
 ## Create formatter factory
 

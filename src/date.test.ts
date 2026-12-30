@@ -29,6 +29,17 @@ describe("createDateFormat", () => {
     expect(formatDe("2022-02-01")).toBe("01.02.2022")
   })
 
+  test("locale object", () => {
+    const format = createDateFormat(new Intl.Locale("de"), { dateStyle: "medium", timeZone: "UTC" })
+    expect(format("2022-02-01")).toBe("01.02.2022")
+  })
+
+  test("locale list", () => {
+    const locales: readonly string[] = ["xx", "de"]
+    const format = createDateFormat(locales, { dateStyle: "medium", timeZone: "UTC" })
+    expect(format("2022-02-01")).toBe("01.02.2022")
+  })
+
   test("default locale", () => {
     const format = createDateFormat()
     expect(format("2022-02-01")).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
@@ -47,6 +58,19 @@ describe("createDateFormatFactory", () => {
     const format2 = createDateFormat({ dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" })
     expect(format1("2022-02-01")).toBe("01.02.2022")
     expect(format2("2022-02-01")).toBe("01.02.2022, 00:00:00")
+  })
+
+  test("locale object", () => {
+    const createDateFormat = createDateFormatFactory(new Intl.Locale("de"))
+    const format = createDateFormat({ dateStyle: "medium", timeZone: "UTC" })
+    expect(format("2022-02-01")).toBe("01.02.2022")
+  })
+
+  test("locale list", () => {
+    const locales: readonly string[] = ["xx", "de"]
+    const createDateFormat = createDateFormatFactory(locales)
+    const format = createDateFormat({ dateStyle: "medium", timeZone: "UTC" })
+    expect(format("2022-02-01")).toBe("01.02.2022")
   })
 
   test("default options", () => {

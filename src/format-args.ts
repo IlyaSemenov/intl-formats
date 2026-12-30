@@ -1,0 +1,26 @@
+/**
+ * Arguments of a `create*Format` function: locales, optionally followed by format options, or format options alone.
+ */
+export type FormatArgs<Options> =
+  | [locales?: Intl.LocalesArgument, options?: Options]
+  | [options?: Options]
+
+/**
+ * Tell the locales and the options apart in the arguments of a `create*Format` function.
+ */
+export function resolveFormatArgs<Options>(
+  args: FormatArgs<Options>,
+): [locales: Intl.LocalesArgument, options: Options | undefined] {
+  const [arg1, arg2] = args
+  return isLocales(arg1) ? [arg1, arg2] : [undefined, arg1]
+}
+
+function isLocales(arg: unknown): arg is Intl.LocalesArgument {
+  return (
+    arg === undefined ||
+    typeof arg === "string" ||
+    Array.isArray(arg) ||
+    // Unlike `instanceof`, the tag also recognizes locales from other realms, such as a console started with `node:repl`.
+    Object.prototype.toString.call(arg) === "[object Intl.Locale]"
+  )
+}
