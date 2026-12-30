@@ -1,4 +1,4 @@
-import { describe, expectTypeOf, test } from "vitest"
+import { describe, expectTypeOf, test } from "bun:test"
 
 import { createNumberFormat, createNumberFormatFactory } from "./number"
 import type { Numberish } from "./number"
