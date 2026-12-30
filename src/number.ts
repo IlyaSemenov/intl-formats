@@ -2,7 +2,7 @@
 /// <reference lib="es2020.intl" preserve="true" />
 
 import type { FormatArgs } from "./format-args"
-import { resolveFormatArgs } from "./format-args"
+import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
 export type Numberish = number | bigint | string
 
@@ -36,9 +36,6 @@ export function createNumberFormatFactory<T = Numberish>(
    * Create `formatNumber` function for the given format options.
    */
   return function _createNumberFormat(options) {
-    return createNumberFormat<T>(
-      locales,
-      factoryOptions ? { ...factoryOptions, ...options } : options,
-    )
+    return createNumberFormat<T>(locales, mergeFormatOptions(factoryOptions, options))
   }
 }

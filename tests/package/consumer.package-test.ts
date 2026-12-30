@@ -37,8 +37,10 @@ test.each(["node", "bun"])(
     expect(JSON.parse(stdout) as unknown).toEqual({
       date: "01.02.2022",
       number: "12.345,00",
+      duration: "1:30:00",
       factoryDate: "01.01.1970",
       decimal: "123,456",
+      factoryDuration: "30 Minuten",
     })
   },
   60_000,

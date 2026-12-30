@@ -2,7 +2,7 @@
 
 ## Overview
 
-Functional wrappers around `Intl.DateTimeFormat` and `Intl.NumberFormat`.
+Functional wrappers around `Intl.DateTimeFormat`, `Intl.NumberFormat`, and `Intl.DurationFormat`.
 
 Read [README.md](README.md) completely before changing the public API, package behavior, supported runtimes, or user documentation.
 

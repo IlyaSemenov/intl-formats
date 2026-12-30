@@ -2,7 +2,7 @@
 /// <reference lib="es2020.intl" preserve="true" />
 
 import type { FormatArgs } from "./format-args"
-import { resolveFormatArgs } from "./format-args"
+import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
 export type DateFormatFn = (date: Date | number | string) => string
 
@@ -35,6 +35,6 @@ export function createDateFormatFactory(
    * Create `formatDate` function for the given format options.
    */
   return function _createDateFormat(options) {
-    return createDateFormat(locales, factoryOptions ? { ...factoryOptions, ...options } : options)
+    return createDateFormat(locales, mergeFormatOptions(factoryOptions, options))
   }
 }

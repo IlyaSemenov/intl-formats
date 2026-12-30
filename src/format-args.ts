@@ -17,6 +17,17 @@ export function resolveFormatArgs<Options>(
   return isLocales(arg1) ? [arg1, arg2] : [undefined, arg1]
 }
 
+/**
+ * Override the default options of a factory with the options of a formatter one by one.
+ */
+export function mergeFormatOptions<Options extends object>(
+  defaultOptions: Options | undefined,
+  options: Options | undefined,
+): Options | undefined {
+  // Without default options, pass the options as they are: a copy would lose inherited properties, such as getters of a class.
+  return defaultOptions ? { ...defaultOptions, ...options } : options
+}
+
 function isLocales(arg: unknown): arg is Intl.LocalesArgument {
   return (
     arg === undefined ||

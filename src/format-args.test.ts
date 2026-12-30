@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { runInNewContext } from "node:vm"
 
-import { resolveFormatArgs } from "./format-args"
+import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
 describe("resolveFormatArgs", () => {
   const options = { dateStyle: "medium" }
@@ -28,5 +28,23 @@ describe("resolveFormatArgs", () => {
 
   test("no arguments", () => {
     expect(resolveFormatArgs([])).toEqual([undefined, undefined])
+  })
+})
+
+describe("mergeFormatOptions", () => {
+  test("overrides default options one by one", () => {
+    expect(
+      mergeFormatOptions({ style: "long", numberingSystem: "latn" }, { style: "short" }),
+    ).toEqual({ style: "short", numberingSystem: "latn" })
+  })
+
+  test("default options only", () => {
+    expect(mergeFormatOptions({ style: "long" }, undefined)).toEqual({ style: "long" })
+  })
+
+  test("without default options", () => {
+    const options = { style: "short" }
+    expect(mergeFormatOptions(undefined, options)).toBe(options)
+    expect(mergeFormatOptions(undefined, undefined)).toBeUndefined()
   })
 })

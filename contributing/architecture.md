@@ -6,7 +6,7 @@ intl-formats turns the `Intl` formatters into plain functions: a caller sets the
 
 - Each formatter is a module of its own in `src/` that wraps one `Intl` class.
 - The formatter modules do not depend on each other.
-- `src/format-args.ts` declares the arguments that all of them share, and tells the locales and the options apart.
+- `src/format-args.ts` declares the arguments that all of them share, tells the locales and the options apart, and merges the options of a factory and a formatter.
 - Every formatter module follows the shared contract below: apply a change of the contract to all of them.
 - `src/index.ts` exports everything that the formatter modules export, and the type of their arguments.
 - The package has no dependencies and uses only standard JavaScript APIs, so that it runs in browsers as well as on Node.js and Bun.
@@ -41,3 +41,4 @@ intl-formats turns the `Intl` formatters into plain functions: a caller sets the
 
 - [Dates](architecture/date.md): `src/date.ts`, wraps `Intl.DateTimeFormat`.
 - [Numbers](architecture/number.md): `src/number.ts`, wraps `Intl.NumberFormat`.
+- [Durations](architecture/duration.md): `src/duration.ts`, wraps `Intl.DurationFormat`.

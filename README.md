@@ -1,6 +1,6 @@
 # intl-formats
 
-High-order functional wrappers around `Intl.DateTimeFormat` and `Intl.NumberFormat`.
+Functional wrappers around `Intl.DateTimeFormat`, `Intl.NumberFormat`, and `Intl.DurationFormat`.
 
 ## Install
 
@@ -71,6 +71,31 @@ const formatUTCTime = createUTCDateFormat({ timeStyle: "short" })
 ```
 
 The options of a formatter override the default options.
+
+## Format durations
+
+To format a duration, such as the length of a video, pass an object with a count for each unit:
+
+```ts
+import { createDurationFormat } from "intl-formats"
+
+const formatDuration = createDurationFormat("en", { style: "short" })
+const formatPlaybackTime = createDurationFormat("en", { style: "digital" })
+
+formatDuration({ hours: 1, minutes: 30 }) // 1 hr, 30 min
+formatPlaybackTime({ hours: 1, minutes: 30 }) // 1:30:00
+
+formatDuration({ minutes: 90 }) // 90 min
+formatDuration({ minutes: 0 }) // Empty string.
+```
+
+Pass whole numbers: for a fraction of a second, add `milliseconds`.
+To show zero minutes as `0 min`, pass the option `minutesDisplay: "always"`.
+
+To share a locale and options between duration formatters, use `createDurationFormatFactory`.
+
+`Intl.DurationFormat` is available in Chrome 129, Firefox 136, Safari 16.4, and later versions.
+For older browsers, load a polyfill, such as [`@formatjs/intl-durationformat`](https://formatjs.github.io/docs/polyfills/intl-durationformat/), before creating a formatter.
 
 ## Custom number types
 

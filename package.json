@@ -1,7 +1,7 @@
 {
   "name": "intl-formats",
   "version": "2.3.0",
-  "description": "Functional wrappers around Intl.DateTimeFormat and Intl.NumberFormat.",
+  "description": "Functional wrappers around Intl.DateTimeFormat, Intl.NumberFormat, and Intl.DurationFormat.",
   "homepage": "https://github.com/IlyaSemenov/intl-formats#readme",
   "bugs": "https://github.com/IlyaSemenov/intl-formats/issues",
   "license": "MIT",
