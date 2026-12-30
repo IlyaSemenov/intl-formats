@@ -49,6 +49,17 @@ describe("createDateFormatFactory", () => {
     expect(format2("2022-02-01")).toBe("01.02.2022, 00:00:00")
   })
 
+  test("default options", () => {
+    const createDateFormat = createDateFormatFactory("de", {
+      dateStyle: "medium",
+      timeZone: "Asia/Tokyo",
+    })
+    const format1 = createDateFormat()
+    const format2 = createDateFormat({ dateStyle: "short" })
+    expect(format1("2022-02-01T20:00:00Z")).toBe("02.02.2022")
+    expect(format2("2022-02-01T20:00:00Z")).toBe("02.02.22")
+  })
+
   test("default locale", () => {
     const createDateFormat = createDateFormatFactory()
     const format = createDateFormat({ dateStyle: "medium", timeZone: "UTC" })

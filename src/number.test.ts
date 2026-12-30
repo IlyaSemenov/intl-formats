@@ -47,6 +47,17 @@ describe("createNumberFormatFactory", () => {
     expect(format2(12345)).toBe("12.345,0000")
   })
 
+  test("default options", () => {
+    const createNumberFormat = createNumberFormatFactory("de", {
+      minimumFractionDigits: 2,
+      useGrouping: false,
+    })
+    const format1 = createNumberFormat()
+    const format2 = createNumberFormat({ minimumFractionDigits: 4 })
+    expect(format1(12345)).toBe("12345,00")
+    expect(format2(12345)).toBe("12345,0000")
+  })
+
   test("default locale", () => {
     const createNumberFormat = createNumberFormatFactory()
     const format = createNumberFormat({ minimumFractionDigits: 2 })
