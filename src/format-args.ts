@@ -1,12 +1,12 @@
 /**
- * Arguments of a `create*Format` function: locales, optionally followed by format options, or format options alone.
+ * Arguments of a `create*Format` or `create*FormatFactory` function: locales, optionally followed by format options, or format options alone.
  */
 export type FormatArgs<Options> =
   | [locales?: Intl.LocalesArgument, options?: Options]
   | [options?: Options]
 
 /**
- * Tell the locales and the options apart in the arguments of a `create*Format` function.
+ * Tell the locales and the options apart in the arguments of a `create*Format` or `create*FormatFactory` function.
  */
 export function resolveFormatArgs<Options>(
   args: FormatArgs<Options>,

@@ -55,4 +55,22 @@ describe("Type tests for number formatting", () => {
     // @ts-expect-error - boolean should still not be accepted
     format(true)
   })
+
+  test("custom types in createNumberFormatFactory with options only", () => {
+    const createNumberFormat = createNumberFormatFactory<Numberish | Decimal>({
+      useGrouping: false,
+    })
+    const format = createNumberFormat()
+    expectTypeOf(format(12345)).toBeString()
+    expectTypeOf(format(new Decimal())).toBeString()
+
+    // @ts-expect-error - boolean should still not be accepted
+    format(true)
+  })
+
+  test("parameters of createNumberFormatFactory", () => {
+    expectTypeOf<Parameters<typeof createNumberFormatFactory>>().toEqualTypeOf<
+      [locales?: Intl.LocalesArgument, factoryOptions?: Intl.NumberFormatOptions]
+    >()
+  })
 })

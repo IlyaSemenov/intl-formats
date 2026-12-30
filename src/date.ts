@@ -32,17 +32,31 @@ export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>
   }
 }
 
+// Keep the overload with locales last so that `Parameters` includes the locales argument.
+
 /**
- * Create `createDateFormat` factory function with provided locale and possibly some format options.
+ * Create a date formatter factory with the given default options.
+ */
+export function createDateFormatFactory(
+  factoryOptions?: Intl.DateTimeFormatOptions,
+): (options?: Intl.DateTimeFormatOptions) => DateFormatFn
+/**
+ * Create a date formatter factory with the given locale and optional default options.
  */
 export function createDateFormatFactory(
   locales?: Intl.LocalesArgument,
-  factoryOptions?: Partial<Intl.DateTimeFormatOptions>,
-) {
+  factoryOptions?: Intl.DateTimeFormatOptions,
+): (options?: Intl.DateTimeFormatOptions) => DateFormatFn
+
+export function createDateFormatFactory(
+  ...args: FormatArgs<Intl.DateTimeFormatOptions>
+): (options?: Intl.DateTimeFormatOptions) => DateFormatFn {
+  const [locales, factoryOptions] = resolveFormatArgs(args)
+
   /**
    * Create `formatDate` function for the given format options.
    */
-  return function _createDateFormat(options?: Intl.DateTimeFormatOptions) {
+  return function _createDateFormat(options) {
     return createDateFormat(locales, factoryOptions ? { ...factoryOptions, ...options } : options)
   }
 }

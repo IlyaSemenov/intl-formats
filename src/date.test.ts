@@ -89,4 +89,17 @@ describe("createDateFormatFactory", () => {
     const format = createDateFormat({ dateStyle: "medium", timeZone: "UTC" })
     expect(format("2022-02-01")).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
   })
+
+  test("options only", () => {
+    const createDateFormat = createDateFormatFactory({ year: "numeric" })
+    const format = createDateFormat({ month: "long", timeZone: "UTC" })
+    // Depends on the user's locale, so comparing with `Intl` itself.
+    expect(format("2022-02-01")).toBe(
+      new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        timeZone: "UTC",
+      }).format(new Date("2022-02-01")),
+    )
+  })
 })

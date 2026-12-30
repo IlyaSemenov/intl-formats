@@ -35,17 +35,31 @@ export function createNumberFormat<T = Numberish>(
   }
 }
 
+// Keep the overload with locales last so that `Parameters` includes the locales argument.
+
 /**
- * Create `createNumberFormat` factory function with provided locale and possibly some format options.
+ * Create a number formatter factory with the given default options.
+ */
+export function createNumberFormatFactory<T = Numberish>(
+  factoryOptions?: Intl.NumberFormatOptions,
+): (options?: Intl.NumberFormatOptions) => (value: T) => string
+/**
+ * Create a number formatter factory with the given locale and optional default options.
  */
 export function createNumberFormatFactory<T = Numberish>(
   locales?: Intl.LocalesArgument,
-  factoryOptions?: Partial<Intl.NumberFormatOptions>,
-) {
+  factoryOptions?: Intl.NumberFormatOptions,
+): (options?: Intl.NumberFormatOptions) => (value: T) => string
+
+export function createNumberFormatFactory<T = Numberish>(
+  ...args: FormatArgs<Intl.NumberFormatOptions>
+): (options?: Intl.NumberFormatOptions) => (value: T) => string {
+  const [locales, factoryOptions] = resolveFormatArgs(args)
+
   /**
    * Create `formatNumber` function for the given format options.
    */
-  return function _createNumberFormat(options?: Intl.NumberFormatOptions) {
+  return function _createNumberFormat(options) {
     return createNumberFormat<T>(
       locales,
       factoryOptions ? { ...factoryOptions, ...options } : options,

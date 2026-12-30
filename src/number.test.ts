@@ -87,4 +87,15 @@ describe("createNumberFormatFactory", () => {
     const format = createNumberFormat({ minimumFractionDigits: 2 })
     expect(format(12345)).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
   })
+
+  test("options only", () => {
+    const createNumberFormat = createNumberFormatFactory({ useGrouping: false })
+    const format = createNumberFormat({ minimumFractionDigits: 2 })
+    // Depends on the user's locale, so comparing with `Intl` itself.
+    expect(format(12345)).toBe(
+      new Intl.NumberFormat(undefined, { useGrouping: false, minimumFractionDigits: 2 }).format(
+        12345,
+      ),
+    )
+  })
 })

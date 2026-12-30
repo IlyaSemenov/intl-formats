@@ -56,6 +56,22 @@ const strDate = formatDate(new Date()) // 19.04.2024
 const strNumber = formatNumber(12345) // 12.345,00
 ```
 
+Pass default options to share them between the formatters:
+
+```ts
+// Format dates in UTC using system default locale.
+const createUTCDateFormat = createDateFormatFactory({ timeZone: "UTC" })
+
+// ...or with specific locale.
+const createGermanUTCDateFormat = createDateFormatFactory("de", { timeZone: "UTC" })
+
+// Create formatters.
+const formatUTCDate = createUTCDateFormat({ dateStyle: "medium" })
+const formatUTCTime = createUTCDateFormat({ timeStyle: "short" })
+```
+
+The options of a formatter override the default options.
+
 ## Custom number types
 
 To support formatting custom number types, such as `Decimal` coming from `decimal.js`, pass a generic type to either `createNumberFormat` or `createNumberFormatFactory`:

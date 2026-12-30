@@ -23,12 +23,13 @@ intl-formats turns the `Intl` formatters into plain functions: a caller sets the
 
 ### `create*FormatFactory`
 
-- Fixes the locales and, optionally, default options.
+- Accepts the same arguments as `create*Format`, and fixes the locales and the default options for the formatters that it creates.
 - The options of a formatter override the default options of its factory one by one.
 
 ### Types
 
 - A module whose exported signatures use `Intl` types newer than ES5 must load their TypeScript library with a `/// <reference lib="…" preserve="true" />` directive, so that the declarations compile for a consumer with an older `lib`.
+- The overload of `create*FormatFactory` with locales must be declared last, so that `Parameters`, which reads only the last overload, includes the locales.
 
 ### Formatted text
 
