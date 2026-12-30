@@ -72,6 +72,37 @@ const formatUTCTime = createUTCDateFormat({ timeStyle: "short" })
 
 The options of a formatter override the default options.
 
+## Format calendar dates
+
+A date string in the form `YYYY-MM-DD` means midnight in UTC, so in time zones behind UTC, such as in New York, it is formatted as the previous day.
+To keep the day, format it in UTC:
+
+```ts
+import { createDateFormat } from "intl-formats"
+
+const formatCalendarDate = createDateFormat("en", { dateStyle: "medium", timeZone: "UTC" })
+
+formatCalendarDate("2022-02-01") // Feb 1, 2022
+```
+
+## Format `Temporal` and other date objects
+
+Pass a `Temporal.Instant` or a `Temporal.Plain*` object directly to a date formatter:
+
+```ts
+import { createDateFormat } from "intl-formats"
+
+const formatDate = createDateFormat("en", { dateStyle: "medium" })
+
+formatDate(Temporal.PlainDate.from("2022-02-01")) // Feb 1, 2022
+```
+
+`Temporal.ZonedDateTime` cannot be formatted.
+Convert it with `toPlainDateTime()` to show its own date and time, or with `toInstant()` to show them in the time zone of the formatter.
+For `Temporal.Duration`, use [`createDurationFormat`](#format-durations).
+
+Objects from date libraries also work if their `valueOf()` returns a timestamp in milliseconds.
+
 ## Format durations
 
 To format a duration, such as the length of a video, pass an object with a count for each unit:

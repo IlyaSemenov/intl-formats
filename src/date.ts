@@ -4,7 +4,19 @@
 import type { FormatArgs } from "./format-args"
 import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
-export type DateFormatFn = (date: Date | number | string) => string
+// One type instead of a type parameter: see contributing/decisions/types/date-values.md.
+
+/**
+ * A `Date`, a timestamp in milliseconds, an ISO string, or an object whose `valueOf()` returns a timestamp in milliseconds.
+ *
+ * It also accepts `Temporal` objects, but formatting a `Temporal.ZonedDateTime` or a `Temporal.Duration` throws an error.
+ */
+export type Dateish = Date | number | string | { valueOf(): number }
+
+/**
+ * Function that formats a date.
+ */
+export type DateFormatFn = (date: Dateish) => string
 
 /**
  * Create a date formatter with an optional locale and format options.
@@ -13,13 +25,9 @@ export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>
   const [locales, options] = resolveFormatArgs(args)
   const intlFormat = new Intl.DateTimeFormat(locales, options)
 
-  /**
-   * Format date/time.
-   *
-   * @argument date - Date, timestamp or ISO string.
-   */
   return function format(date) {
-    return intlFormat.format(typeof date === "string" ? new Date(date) : date)
+    // Cast to `Date`, because the types of `Intl` do not accept arbitrary objects with a numeric `valueOf()`, which it formats too.
+    return intlFormat.format(typeof date === "string" ? new Date(date) : (date as Date))
   }
 }
 

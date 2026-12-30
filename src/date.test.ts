@@ -19,6 +19,18 @@ describe("createDateFormat", () => {
     expect(format("2022-02-01")).toBe("Feb 1, 2022")
     expect(format(new Date("2022-02-01"))).toBe("Feb 1, 2022")
     expect(format(0)).toBe("Jan 1, 1970")
+    expect(format({ valueOf: () => Date.UTC(2022, 1, 1) })).toBe("Feb 1, 2022")
+  })
+
+  test("date string without a time", () => {
+    const format = createDateFormat("en", { dateStyle: "medium", timeZone: "America/New_York" })
+    expect(format("2022-02-01")).toBe("Jan 31, 2022")
+  })
+
+  test("Temporal objects", () => {
+    const format = createDateFormat("en", { dateStyle: "medium", timeZone: "America/New_York" })
+    expect(format(Temporal.PlainDate.from("2022-02-01"))).toBe("Feb 1, 2022")
+    expect(format(Temporal.Instant.from("2022-02-01T00:00Z"))).toBe("Jan 31, 2022")
   })
 
   test("locales", () => {

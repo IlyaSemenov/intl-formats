@@ -7,3 +7,4 @@
 ## Types
 
 - [Arguments as a union](decisions/types/arguments-as-a-union.md): one signature with a union of argument tuples, rather than an overload for each form of the call.
+- [Date values](decisions/types/date-values.md): one type that includes date objects by their `valueOf()`, rather than a type parameter that replaces the default type.
