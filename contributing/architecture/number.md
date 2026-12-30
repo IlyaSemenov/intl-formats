@@ -6,10 +6,11 @@
 
 - Every value goes to `Intl.NumberFormat` as is.
 - Do not convert a string to a number first: it would lose the digits that a number cannot hold.
-- The cast to `number` only satisfies the types of TypeScript, which do not accept strings there.
+- `Intl.NumberFormat` converts an object itself: with `Symbol.toPrimitive` if the object has it, otherwise with `valueOf()` if it returns a primitive value, and otherwise with `toString()`.
+  The result must be a number, a bigint, or a number string.
 
-## Custom number types
+## Types
 
-- The type parameter adds custom types, such as `Decimal`, for the type check only.
-- `Intl.NumberFormat` converts such an object itself: with `valueOf()` if it returns a primitive value, and otherwise with `toString()`.
-- The result of the conversion must be a number, a bigint, or a number string.
+- `Numberish` requires `valueOf()` to return a number, a bigint, or a string.
+  It must not accept objects by `toString()`, which every object has.
+- `Numberish` describes all the values, [rather than being the default of a type parameter](../decisions/types/object-values.md) that replaces it.

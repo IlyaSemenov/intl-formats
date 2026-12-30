@@ -13,7 +13,7 @@
 
 - `Dateish` must not name the `Temporal` types: that would require consumers to use a newer TypeScript `lib`.
   They match `{ valueOf(): number }`, because TypeScript declares their `valueOf()` as returning `never`.
-- `Dateish` describes all the values, [rather than being the default of a type parameter](../decisions/types/date-values.md) that replaces it, as in the number formatters.
+- `Dateish` describes all the values, [rather than being the default of a type parameter](../decisions/types/object-values.md) that replaces it.
 
 ## Differences between runtimes
 

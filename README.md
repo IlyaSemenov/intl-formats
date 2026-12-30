@@ -103,6 +103,21 @@ For `Temporal.Duration`, use [`createDurationFormat`](#format-durations).
 
 Objects from date libraries also work if their `valueOf()` returns a timestamp in milliseconds.
 
+## Format `Decimal` and other number objects
+
+Pass a number object, such as `Decimal` from `decimal.js`, directly to a number formatter:
+
+```ts
+import { Decimal } from "decimal.js"
+import { createNumberFormat } from "intl-formats"
+
+const formatNumber = createNumberFormat("en", { minimumFractionDigits: 2 })
+
+formatNumber(new Decimal("12345678901234567890.12")) // 12,345,678,901,234,567,890.12
+```
+
+Objects from other libraries also work if their `valueOf()` returns a number, a bigint, or a number string.
+
 ## Format durations
 
 To format a duration, such as the length of a video, pass an object with a count for each unit:
@@ -127,20 +142,3 @@ To share a locale and options between duration formatters, use `createDurationFo
 
 `Intl.DurationFormat` is available in Chrome 129, Firefox 136, Safari 16.4, and later versions.
 For older browsers, load a polyfill, such as [`@formatjs/intl-durationformat`](https://formatjs.github.io/docs/polyfills/intl-durationformat/), before creating a formatter.
-
-## Custom number types
-
-To support formatting custom number types, such as `Decimal` coming from `decimal.js`, pass a generic type to either `createNumberFormat` or `createNumberFormatFactory`:
-
-```ts
-import { Decimal } from "decimal.js"
-import { createNumberFormatFactory } from "intl-formats"
-import type { Numberish } from "intl-formats"
-
-const createNumberFormat = createNumberFormatFactory<Numberish | Decimal>("de")
-const formatNumber = createNumberFormat({ minimumFractionDigits: 2 })
-
-formatNumber(new Decimal("123.456")) // Type checked.
-```
-
-The respective objects should have proper `toString()` implementation for this to actually work in runtime.

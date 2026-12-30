@@ -1,71 +1,31 @@
 import { describe, expectTypeOf, test } from "bun:test"
 
-import type { Numberish } from "./number"
-import { createNumberFormat, createNumberFormatFactory } from "./number"
-
-class Decimal {
-  _foo = 1 // prevent boolean from being accepted as a Decimal object
-}
+import type {
+  createNumberFormat,
+  createNumberFormatFactory,
+  NumberFormatFn,
+  Numberish,
+} from "./number"
 
 describe("Type tests for number formatting", () => {
-  test("default types in createNumberFormat", () => {
-    const format = createNumberFormat("en")
-    expectTypeOf(format(12345)).toBeString()
-    expectTypeOf(format(12345n)).toBeString()
-    expectTypeOf(format("12345")).toBeString()
+  test("input types", () => {
+    expectTypeOf<number>().toExtend<Numberish>()
+    expectTypeOf<bigint>().toExtend<Numberish>()
+    expectTypeOf<string>().toExtend<Numberish>()
+    expectTypeOf<{ valueOf(): number }>().toExtend<Numberish>()
+    expectTypeOf<{ valueOf(): bigint }>().toExtend<Numberish>()
+    expectTypeOf<{ valueOf(): string }>().toExtend<Numberish>()
 
-    // @ts-expect-error - boolean should not be accepted
-    format(true)
-    // @ts-expect-error - custom objects should not be accepted by default
-    format(new Decimal())
+    expectTypeOf<boolean>().not.toExtend<Numberish>()
+    expectTypeOf<null>().not.toExtend<Numberish>()
+    expectTypeOf<{}>().not.toExtend<Numberish>()
+    expectTypeOf<number[]>().not.toExtend<Numberish>()
   })
 
-  test("default types in createNumberFormatFactory", () => {
-    const createNumberFormat = createNumberFormatFactory("de")
-    const format = createNumberFormat()
-    expectTypeOf(format(12345)).toBeString()
-    expectTypeOf(format(12345n)).toBeString()
-    expectTypeOf(format("12345")).toBeString()
-
-    // @ts-expect-error - boolean should not be accepted
-    format(true)
-    // @ts-expect-error - custom objects should not be accepted by default
-    format(new Decimal())
-  })
-
-  test("custom types in createNumberFormat", () => {
-    const format = createNumberFormat<Numberish | Decimal>("en")
-    expectTypeOf(format(12345)).toBeString()
-    expectTypeOf(format(12345n)).toBeString()
-    expectTypeOf(format("12345")).toBeString()
-    expectTypeOf(format(new Decimal())).toBeString()
-
-    // @ts-expect-error - boolean should still not be accepted
-    format(true)
-  })
-
-  test("custom types in createNumberFormatFactory", () => {
-    const createNumberFormat = createNumberFormatFactory<Numberish | Decimal>("de")
-    const format = createNumberFormat()
-    expectTypeOf(format(12345)).toBeString()
-    expectTypeOf(format(12345n)).toBeString()
-    expectTypeOf(format("12345")).toBeString()
-    expectTypeOf(format(new Decimal())).toBeString()
-
-    // @ts-expect-error - boolean should still not be accepted
-    format(true)
-  })
-
-  test("custom types in createNumberFormatFactory with options only", () => {
-    const createNumberFormat = createNumberFormatFactory<Numberish | Decimal>({
-      useGrouping: false,
-    })
-    const format = createNumberFormat()
-    expectTypeOf(format(12345)).toBeString()
-    expectTypeOf(format(new Decimal())).toBeString()
-
-    // @ts-expect-error - boolean should still not be accepted
-    format(true)
+  test("returned types", () => {
+    type CreateNumberFormat = ReturnType<typeof createNumberFormatFactory>
+    expectTypeOf<ReturnType<typeof createNumberFormat>>().toEqualTypeOf<NumberFormatFn>()
+    expectTypeOf<ReturnType<CreateNumberFormat>>().toEqualTypeOf<NumberFormatFn>()
   })
 
   test("parameters of createNumberFormat", () => {

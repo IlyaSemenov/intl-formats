@@ -4,7 +4,7 @@
 import type { FormatArgs } from "./format-args"
 import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
-// One type instead of a type parameter: see contributing/decisions/types/date-values.md.
+// One type instead of a type parameter: see contributing/decisions/types/object-values.md.
 
 /**
  * A `Date`, a timestamp in milliseconds, an ISO string, or an object whose `valueOf()` returns a timestamp in milliseconds.

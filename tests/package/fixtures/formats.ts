@@ -1,6 +1,5 @@
 // Exports values with inferred types, so that the declarations emitted for this module must name the types of the package.
 
-import type { Numberish } from "intl-formats"
 import {
   createDateFormat,
   createDateFormatFactory,
@@ -17,7 +16,7 @@ export class Decimal {
     this.digits = digits
   }
 
-  toString() {
+  valueOf() {
     return this.digits
   }
 }
@@ -27,5 +26,5 @@ export const formatNumber = createNumberFormat("de", { minimumFractionDigits: 2 
 export const formatDuration = createDurationFormat("de", { style: "digital" })
 
 export const createGermanDateFormat = createDateFormatFactory("de", { timeZone: "UTC" })
-export const createGermanNumberFormat = createNumberFormatFactory<Numberish | Decimal>("de")
+export const createGermanNumberFormat = createNumberFormatFactory("de")
 export const createGermanDurationFormat = createDurationFormatFactory("de")

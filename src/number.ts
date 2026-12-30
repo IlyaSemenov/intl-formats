@@ -4,22 +4,29 @@
 import type { FormatArgs } from "./format-args"
 import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
 
-export type Numberish = number | bigint | string
+// One type instead of a type parameter: see contributing/decisions/types/object-values.md.
+
+/**
+ * A number, a bigint, a number string, or an object whose `valueOf()` returns one of them, such as `Decimal` from decimal.js.
+ *
+ * It also accepts a `Date`, which is formatted as its timestamp, and `Temporal` objects, whose formatting throws an error.
+ */
+export type Numberish = number | bigint | string | { valueOf(): number | bigint | string }
+
+/**
+ * Function that formats a number.
+ */
+export type NumberFormatFn = (value: Numberish) => string
 
 /**
  * Create a number formatter with an optional locale and format options.
  */
-export function createNumberFormat<T = Numberish>(
-  ...args: FormatArgs<Intl.NumberFormatOptions>
-): (value: T) => string {
+export function createNumberFormat(...args: FormatArgs<Intl.NumberFormatOptions>): NumberFormatFn {
   const [locales, options] = resolveFormatArgs(args)
   const intlFormat = new Intl.NumberFormat(locales, options)
 
-  /**
-   * Format number.
-   */
-  return function format(value: T): string {
-    // Cast to number because typescript/lib.es5.d.ts wrongly tells that string is not supported.
+  return function format(value) {
+    // Cast to `number`, because the types of `Intl` do not accept arbitrary strings and objects, which it formats too.
     return intlFormat.format(value as number)
   }
 }
@@ -27,15 +34,15 @@ export function createNumberFormat<T = Numberish>(
 /**
  * Create a number formatter factory with an optional locale and default options.
  */
-export function createNumberFormatFactory<T = Numberish>(
+export function createNumberFormatFactory(
   ...args: FormatArgs<Intl.NumberFormatOptions>
-): (options?: Intl.NumberFormatOptions) => (value: T) => string {
+): (options?: Intl.NumberFormatOptions) => NumberFormatFn {
   const [locales, factoryOptions] = resolveFormatArgs(args)
 
   /**
    * Create `formatNumber` function for the given format options.
    */
   return function _createNumberFormat(options) {
-    return createNumberFormat<T>(locales, mergeFormatOptions(factoryOptions, options))
+    return createNumberFormat(locales, mergeFormatOptions(factoryOptions, options))
   }
 }

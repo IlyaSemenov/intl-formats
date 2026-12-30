@@ -18,8 +18,8 @@ createGermanNumberFormat({ minimumFractionDigits: 2 })(decimal)
 formatDuration({ hours: 1, minutes: 30 })
 createGermanDurationFormat({ style: "long" })({ minutes: 30 })
 
-// @ts-expect-error The default number types do not include custom ones.
-formatNumber(decimal)
+// @ts-expect-error A boolean is not a number.
+formatNumber(true)
 
 // @ts-expect-error A boolean is not a date.
 formatDate(true)
