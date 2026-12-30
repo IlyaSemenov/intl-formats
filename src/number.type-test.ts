@@ -1,7 +1,7 @@
 import { describe, expectTypeOf, test } from "bun:test"
 
-import { createNumberFormat, createNumberFormatFactory } from "./number"
 import type { Numberish } from "./number"
+import { createNumberFormat, createNumberFormatFactory } from "./number"
 
 class Decimal {
   _foo = 1 // prevent boolean from being accepted as a Decimal object

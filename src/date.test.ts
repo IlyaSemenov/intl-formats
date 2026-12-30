@@ -9,7 +9,9 @@ describe("createDateFormat", () => {
     const format2 = createDateFormat("en", options2)
     expect(format1("2022-02-01")).toBe("Feb 1, 2022")
     // Runtimes join the English date and time differently, such as with ", " or " at ".
-    expect(format2("2022-02-01")).toBe(new Intl.DateTimeFormat("en", options2).format(new Date("2022-02-01")))
+    expect(format2("2022-02-01")).toBe(
+      new Intl.DateTimeFormat("en", options2).format(new Date("2022-02-01")),
+    )
   })
 
   test("input types", () => {

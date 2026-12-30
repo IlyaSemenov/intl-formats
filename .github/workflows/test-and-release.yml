@@ -29,6 +29,9 @@ jobs:
       - name: Check lockfile duplicates
         run: bun dedupe --check
 
+      - name: Lint package
+        run: bun run lint:check
+
       - name: Build package
         run: bun run build
 
