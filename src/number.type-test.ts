@@ -68,9 +68,15 @@ describe("Type tests for number formatting", () => {
     format(true)
   })
 
+  test("parameters of createNumberFormat", () => {
+    type Args = Parameters<typeof createNumberFormat>
+    expectTypeOf<["de", { useGrouping: false }]>().toExtend<Args>()
+    expectTypeOf<[{ useGrouping: false }]>().toExtend<Args>()
+  })
+
   test("parameters of createNumberFormatFactory", () => {
-    expectTypeOf<Parameters<typeof createNumberFormatFactory>>().toEqualTypeOf<
-      [locales?: Intl.LocalesArgument, factoryOptions?: Intl.NumberFormatOptions]
-    >()
+    type Args = Parameters<typeof createNumberFormatFactory>
+    expectTypeOf<["de", { useGrouping: false }]>().toExtend<Args>()
+    expectTypeOf<[{ useGrouping: false }]>().toExtend<Args>()
   })
 })

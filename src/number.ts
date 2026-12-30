@@ -7,19 +7,8 @@ import { resolveFormatArgs } from "./format-args"
 export type Numberish = number | bigint | string
 
 /**
- * Create `format` function for the given locale and format options.
+ * Create a number formatter with an optional locale and format options.
  */
-export function createNumberFormat<T = Numberish>(
-  locales?: Intl.LocalesArgument,
-  options?: Intl.NumberFormatOptions,
-): (value: T) => string
-/**
- * Create `format` function for the given format options.
- */
-export function createNumberFormat<T = Numberish>(
-  options?: Intl.NumberFormatOptions,
-): (value: T) => string
-
 export function createNumberFormat<T = Numberish>(
   ...args: FormatArgs<Intl.NumberFormatOptions>
 ): (value: T) => string {
@@ -35,22 +24,9 @@ export function createNumberFormat<T = Numberish>(
   }
 }
 
-// Keep the overload with locales last so that `Parameters` includes the locales argument.
-
 /**
- * Create a number formatter factory with the given default options.
+ * Create a number formatter factory with an optional locale and default options.
  */
-export function createNumberFormatFactory<T = Numberish>(
-  factoryOptions?: Intl.NumberFormatOptions,
-): (options?: Intl.NumberFormatOptions) => (value: T) => string
-/**
- * Create a number formatter factory with the given locale and optional default options.
- */
-export function createNumberFormatFactory<T = Numberish>(
-  locales?: Intl.LocalesArgument,
-  factoryOptions?: Intl.NumberFormatOptions,
-): (options?: Intl.NumberFormatOptions) => (value: T) => string
-
 export function createNumberFormatFactory<T = Numberish>(
   ...args: FormatArgs<Intl.NumberFormatOptions>
 ): (options?: Intl.NumberFormatOptions) => (value: T) => string {

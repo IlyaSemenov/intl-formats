@@ -3,7 +3,9 @@
   "compilerOptions": {
     "types": ["bun"],
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    // Consumers can turn it on, and it restricts the optional elements of the argument tuples.
+    "exactOptionalPropertyTypes": true
   },
   "include": ["src/**/*.ts", "*.ts"]
 }

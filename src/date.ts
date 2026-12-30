@@ -7,17 +7,8 @@ import { resolveFormatArgs } from "./format-args"
 export type DateFormatFn = (date: Date | number | string) => string
 
 /**
- * Create `formatDate` function for the given locale and format options.
+ * Create a date formatter with an optional locale and format options.
  */
-export function createDateFormat(
-  locales?: Intl.LocalesArgument,
-  options?: Intl.DateTimeFormatOptions,
-): DateFormatFn
-/**
- * Create `formatDate` function for the given format options.
- */
-export function createDateFormat(options?: Intl.DateTimeFormatOptions): DateFormatFn
-
 export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>): DateFormatFn {
   const [locales, options] = resolveFormatArgs(args)
   const intlFormat = new Intl.DateTimeFormat(locales, options)
@@ -32,22 +23,9 @@ export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>
   }
 }
 
-// Keep the overload with locales last so that `Parameters` includes the locales argument.
-
 /**
- * Create a date formatter factory with the given default options.
+ * Create a date formatter factory with an optional locale and default options.
  */
-export function createDateFormatFactory(
-  factoryOptions?: Intl.DateTimeFormatOptions,
-): (options?: Intl.DateTimeFormatOptions) => DateFormatFn
-/**
- * Create a date formatter factory with the given locale and optional default options.
- */
-export function createDateFormatFactory(
-  locales?: Intl.LocalesArgument,
-  factoryOptions?: Intl.DateTimeFormatOptions,
-): (options?: Intl.DateTimeFormatOptions) => DateFormatFn
-
 export function createDateFormatFactory(
   ...args: FormatArgs<Intl.DateTimeFormatOptions>
 ): (options?: Intl.DateTimeFormatOptions) => DateFormatFn {

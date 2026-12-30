@@ -1,9 +1,11 @@
+// One signature instead of overloads: see contributing/decisions/types/arguments-as-a-union.md.
+
 /**
  * Arguments of a `create*Format` or `create*FormatFactory` function: locales, optionally followed by format options, or format options alone.
  */
 export type FormatArgs<Options> =
-  | [locales?: Intl.LocalesArgument, options?: Options]
-  | [options?: Options]
+  | [locales?: Intl.LocalesArgument, options?: Options | undefined]
+  | [options?: Options | undefined]
 
 /**
  * Tell the locales and the options apart in the arguments of a `create*Format` or `create*FormatFactory` function.

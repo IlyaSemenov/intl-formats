@@ -6,9 +6,9 @@ intl-formats turns the `Intl` formatters into plain functions: a caller sets the
 
 - Each formatter is a module of its own in `src/` that wraps one `Intl` class.
 - The formatter modules do not depend on each other.
-- `src/format-args.ts` tells the locales and the options apart for all of them.
+- `src/format-args.ts` declares the arguments that all of them share, and tells the locales and the options apart.
 - Every formatter module follows the shared contract below: apply a change of the contract to all of them.
-- `src/index.ts` exports everything that the formatter modules export.
+- `src/index.ts` exports everything that the formatter modules export, and the type of their arguments.
 - The package has no dependencies and uses only standard JavaScript APIs, so that it runs in browsers as well as on Node.js and Bun.
 
 ## Shared contract
@@ -29,7 +29,7 @@ intl-formats turns the `Intl` formatters into plain functions: a caller sets the
 ### Types
 
 - A module whose exported signatures use `Intl` types newer than ES5 must load their TypeScript library with a `/// <reference lib="…" preserve="true" />` directive, so that the declarations compile for a consumer with an older `lib`.
-- The overload of `create*FormatFactory` with locales must be declared last, so that `Parameters`, which reads only the last overload, includes the locales.
+- `create*Format` and `create*FormatFactory` must declare their arguments as the union `FormatArgs` in one signature rather than as [overloads](decisions/types/arguments-as-a-union.md): `Parameters` reads only the last overload and would lose a form of the call.
 
 ### Formatted text
 

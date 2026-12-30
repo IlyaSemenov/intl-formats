@@ -1,11 +1,17 @@
 import { describe, expectTypeOf, test } from "bun:test"
 
-import type { createDateFormatFactory } from "./date"
+import type { createDateFormat, createDateFormatFactory } from "./date"
 
 describe("Type tests for date formatting", () => {
+  test("parameters of createDateFormat", () => {
+    type Args = Parameters<typeof createDateFormat>
+    expectTypeOf<["de", { timeZone: "UTC" }]>().toExtend<Args>()
+    expectTypeOf<[{ timeZone: "UTC" }]>().toExtend<Args>()
+  })
+
   test("parameters of createDateFormatFactory", () => {
-    expectTypeOf<Parameters<typeof createDateFormatFactory>>().toEqualTypeOf<
-      [locales?: Intl.LocalesArgument, factoryOptions?: Intl.DateTimeFormatOptions]
-    >()
+    type Args = Parameters<typeof createDateFormatFactory>
+    expectTypeOf<["de", { timeZone: "UTC" }]>().toExtend<Args>()
+    expectTypeOf<[{ timeZone: "UTC" }]>().toExtend<Args>()
   })
 })
