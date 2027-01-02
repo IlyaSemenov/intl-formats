@@ -3,6 +3,7 @@
 
 import type { FormatArgs } from "./format-args"
 import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
+import { createIntlFormatGetter } from "./intl-format"
 
 // One type instead of a type parameter: see contributing/decisions/types/object-values.md.
 
@@ -20,19 +21,26 @@ export type DateFormatFn = (date: Dateish) => string
 
 /**
  * Create a date formatter with an optional locale and format options.
+ *
+ * To follow a locale that changes, pass a function that returns the current one: it is called every time a date is formatted.
  */
 export function createDateFormat(...args: FormatArgs<Intl.DateTimeFormatOptions>): DateFormatFn {
   const [locales, options] = resolveFormatArgs(args)
-  const intlFormat = new Intl.DateTimeFormat(locales, options)
+  const getIntlFormat = createIntlFormatGetter(
+    locales,
+    currentLocales => new Intl.DateTimeFormat(currentLocales, options),
+  )
 
   return function format(date) {
     // Cast to `Date`, because the types of `Intl` do not accept arbitrary objects with a numeric `valueOf()`, which it formats too.
-    return intlFormat.format(typeof date === "string" ? new Date(date) : (date as Date))
+    return getIntlFormat().format(typeof date === "string" ? new Date(date) : (date as Date))
   }
 }
 
 /**
  * Create a date formatter factory with an optional locale and default options.
+ *
+ * To follow a locale that changes, pass a function that returns the current one: it is called every time a date is formatted.
  */
 export function createDateFormatFactory(
   ...args: FormatArgs<Intl.DateTimeFormatOptions>

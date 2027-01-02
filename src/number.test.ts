@@ -41,6 +41,14 @@ describe("createNumberFormat", () => {
     expect(format(12345)).toBe("12.345,00")
   })
 
+  test("locale function", () => {
+    let locale = "en"
+    const format = createNumberFormat(() => locale, { minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12,345.00")
+    locale = "de"
+    expect(format(12345)).toBe("12.345,00")
+  })
+
   test("default locale", () => {
     const format = createNumberFormat()
     expect(format(12345)).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
@@ -71,6 +79,15 @@ describe("createNumberFormatFactory", () => {
     const locales: readonly string[] = ["xx", "de"]
     const createNumberFormat = createNumberFormatFactory(locales)
     const format = createNumberFormat({ minimumFractionDigits: 2 })
+    expect(format(12345)).toBe("12.345,00")
+  })
+
+  test("locale function", () => {
+    let locale = "en"
+    const createNumberFormat = createNumberFormatFactory(() => locale, { minimumFractionDigits: 2 })
+    const format = createNumberFormat()
+    expect(format(12345)).toBe("12,345.00")
+    locale = "de"
     expect(format(12345)).toBe("12.345,00")
   })
 

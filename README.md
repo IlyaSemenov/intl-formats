@@ -48,6 +48,28 @@ To follow the language preferences of the browser instead, pass `navigator.langu
 From an array of locales, `Intl` uses the first supported one.
 You can also pass an `Intl.Locale` object.
 
+### Follow the current language
+
+If the language can change while your application runs, pass a function that returns the current locale.
+For example, with `getLocale` from [wortlaut](https://ilyasemenov.github.io/wortlaut/), a type-safe i18n library:
+
+```ts
+import { createDateFormatFactory } from "intl-formats"
+import { getLocale } from "wortlaut"
+
+const createDateFormat = createDateFormatFactory(getLocale, { timeZone: "UTC" })
+const formatDate = createDateFormat({ dateStyle: "medium" })
+
+formatDate("2026-02-01") // Feb 1, 2026
+// After the user switches to German:
+formatDate("2026-02-01") // 01.02.2026
+```
+
+The function is called every time a value is formatted, so the same formatters also work on a server that [handles each request in its language](https://ilyasemenov.github.io/wortlaut/locale#use-a-different-language-for-each-request).
+To update text that is already on the page, format the values again after the language changes.
+
+You can pass `getLocale` in place of a locale to any function of the package, such as `createNumberFormat`.
+
 ## Share settings between formatters
 
 To keep the formats of an application consistent, create them in one module with factories that hold the locale and the default options:

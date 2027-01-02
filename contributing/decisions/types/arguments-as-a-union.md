@@ -1,6 +1,6 @@
 # Arguments as a union
 
-`create*Format` and `create*FormatFactory` accept locales, optionally followed by format options, or format options alone.
+`create*Format` and `create*FormatFactory` accept locales or a function that returns them, optionally followed by format options, or format options alone.
 A wrapper can use `Parameters` to accept the same arguments.
 
 ## Union of argument tuples

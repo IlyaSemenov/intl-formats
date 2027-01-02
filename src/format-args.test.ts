@@ -11,6 +11,7 @@ describe("resolveFormatArgs", () => {
     ["Intl.Locale", new Intl.Locale("de")],
     ["array", ["de", new Intl.Locale("en")]],
     ["undefined", undefined],
+    ["function", () => "de"],
   ])("locales: %s", (_, locales) => {
     expect(resolveFormatArgs([locales, options])).toEqual([locales, options])
     expect(resolveFormatArgs([locales])).toEqual([locales, undefined])

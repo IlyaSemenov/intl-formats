@@ -35,6 +35,14 @@ describe("createDurationFormat", () => {
     expect(format({ minutes: 30 })).toBe("30 Minuten")
   })
 
+  test("locale function", () => {
+    let locale = "en"
+    const format = createDurationFormat(() => locale, { style: "long" })
+    expect(format({ minutes: 30 })).toBe("30 minutes")
+    locale = "de"
+    expect(format({ minutes: 30 })).toBe("30 Minuten")
+  })
+
   test("default locale", () => {
     const format = createDurationFormat()
     expect(format({ minutes: 30 })).toBeTypeOf("string") // Depends on the user's locale, so not checking particular format.
@@ -83,6 +91,15 @@ describe("createDurationFormatFactory", () => {
     const locales: readonly string[] = ["xx", "de"]
     const createDurationFormat = createDurationFormatFactory(locales)
     const format = createDurationFormat({ style: "long" })
+    expect(format({ minutes: 30 })).toBe("30 Minuten")
+  })
+
+  test("locale function", () => {
+    let locale = "en"
+    const createDurationFormat = createDurationFormatFactory(() => locale, { style: "long" })
+    const format = createDurationFormat()
+    expect(format({ minutes: 30 })).toBe("30 minutes")
+    locale = "de"
     expect(format({ minutes: 30 })).toBe("30 Minuten")
   })
 

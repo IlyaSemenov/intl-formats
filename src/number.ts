@@ -3,6 +3,7 @@
 
 import type { FormatArgs } from "./format-args"
 import { mergeFormatOptions, resolveFormatArgs } from "./format-args"
+import { createIntlFormatGetter } from "./intl-format"
 
 // One type instead of a type parameter: see contributing/decisions/types/object-values.md.
 
@@ -20,19 +21,26 @@ export type NumberFormatFn = (value: Numberish) => string
 
 /**
  * Create a number formatter with an optional locale and format options.
+ *
+ * To follow a locale that changes, pass a function that returns the current one: it is called every time a number is formatted.
  */
 export function createNumberFormat(...args: FormatArgs<Intl.NumberFormatOptions>): NumberFormatFn {
   const [locales, options] = resolveFormatArgs(args)
-  const intlFormat = new Intl.NumberFormat(locales, options)
+  const getIntlFormat = createIntlFormatGetter(
+    locales,
+    currentLocales => new Intl.NumberFormat(currentLocales, options),
+  )
 
   return function format(value) {
     // Cast to `number`, because the types of `Intl` do not accept arbitrary strings and objects, which it formats too.
-    return intlFormat.format(value as number)
+    return getIntlFormat().format(value as number)
   }
 }
 
 /**
  * Create a number formatter factory with an optional locale and default options.
+ *
+ * To follow a locale that changes, pass a function that returns the current one: it is called every time a number is formatted.
  */
 export function createNumberFormatFactory(
   ...args: FormatArgs<Intl.NumberFormatOptions>

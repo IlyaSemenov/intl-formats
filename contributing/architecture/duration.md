@@ -10,7 +10,7 @@
 
 ## Older browsers
 
-- `Intl.DurationFormat` must be accessed only when a formatter is created, so that the package loads in browsers without it, and a polyfill can be loaded after the package.
+- `Intl.DurationFormat` must not be accessed before a formatter is created, so that the package loads in browsers without it, and a polyfill can be loaded after the package.
 
 ## Differences between runtimes
 

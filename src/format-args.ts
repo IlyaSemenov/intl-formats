@@ -1,10 +1,15 @@
 // One signature instead of overloads: see contributing/decisions/types/arguments-as-a-union.md.
 
 /**
- * Arguments of a `create*Format` or `create*FormatFactory` function: locales, optionally followed by format options, or format options alone.
+ * Locales of a formatter, or a function that returns the current ones.
+ */
+export type FormatLocales = Intl.LocalesArgument | (() => Intl.LocalesArgument)
+
+/**
+ * Arguments of a `create*Format` or `create*FormatFactory` function: locales or a function that returns them, optionally followed by format options, or format options alone.
  */
 export type FormatArgs<Options> =
-  | [locales?: Intl.LocalesArgument, options?: Options | undefined]
+  | [locales?: FormatLocales, options?: Options | undefined]
   | [options?: Options | undefined]
 
 /**
@@ -12,7 +17,7 @@ export type FormatArgs<Options> =
  */
 export function resolveFormatArgs<Options>(
   args: FormatArgs<Options>,
-): [locales: Intl.LocalesArgument, options: Options | undefined] {
+): [locales: FormatLocales, options: Options | undefined] {
   const [arg1, arg2] = args
   return isLocales(arg1) ? [arg1, arg2] : [undefined, arg1]
 }
@@ -28,10 +33,11 @@ export function mergeFormatOptions<Options extends object>(
   return defaultOptions ? { ...defaultOptions, ...options } : options
 }
 
-function isLocales(arg: unknown): arg is Intl.LocalesArgument {
+function isLocales(arg: unknown): arg is FormatLocales {
   return (
     arg === undefined ||
     typeof arg === "string" ||
+    typeof arg === "function" ||
     Array.isArray(arg) ||
     // Unlike `instanceof`, the tag also recognizes locales from other realms, such as a console started with `node:repl`.
     Object.prototype.toString.call(arg) === "[object Intl.Locale]"
